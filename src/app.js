@@ -25,6 +25,11 @@ app.use("/api/tasks", taskRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/directories", directoryRoutes);
 
+// for health ckeck and cron-job (to keep the server alive in hosting services like Render)
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "OK", message: "API is healthy" });
+});
+
 // Error handling middleware(Mangement of errors in a centralized way)
 app.use(errorHandler);
 
